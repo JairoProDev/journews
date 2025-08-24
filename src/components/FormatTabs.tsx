@@ -3,11 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "🏠 Inicio" },
-  { href: "/video", label: "📺 TV" },
-  { href: "/audio", label: "📻 Radio" },
-  { href: "/texto", label: "📰 Periódico" },
-  { href: "/imagenes", label: "📸 Revista" },
+  { href: "/", label: "Inicio" },
+  { href: "/tv", label: "TV" },
+  { href: "/radio", label: "Radio" },
+  { href: "/noticias", label: "Revista" },
 ];
 
 export function FormatTabs() {
