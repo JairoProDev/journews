@@ -22,15 +22,15 @@ export function BottomNav() {
   }, []);
   
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-base)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-base)]/90 h-16 safe-area-pb flex items-center justify-around">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-base)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-base)]/90 h-20 safe-area-pb flex items-center justify-around">
       {items.slice(0, 2).map((it) => {
         const href = it.dynamic ? `/u/${userHandle}` : it.href;
         const active = pathname === href || (it.href === "/" && pathname === "/");
         const Icon = it.icon;
         return (
-          <Link key={it.href} href={href} className="flex flex-col items-center justify-center gap-1 text-[11px] leading-[14px] font-medium py-2">
-            <div className={`p-2 rounded-full transition-all ${active ? 'bg-[var(--primary-600)] text-white' : 'text-[var(--fg-2)]'}`}>
-              <Icon size={18} />
+          <Link key={it.href} href={href} className="flex flex-col items-center justify-center gap-2 text-[12px] leading-[16px] font-medium py-2">
+            <div className={`p-3 rounded-full transition-all ${active ? 'bg-[var(--primary-600)] text-white shadow-md' : 'text-[var(--fg-2)] hover:bg-[var(--bg-elev)]'}`}>
+              <Icon size={20} />
             </div>
             <span className={active ? "text-[var(--primary-600)]" : "text-[var(--fg-2)]"}>{it.label}</span>
           </Link>
@@ -38,11 +38,11 @@ export function BottomNav() {
       })}
       
       {/* Centro - Botón Crear */}
-      <Link href="/create" className="flex flex-col items-center justify-center gap-1 text-[11px] leading-[14px] font-medium py-2">
-        <div className="p-3 rounded-full bg-[var(--primary-600)] text-white shadow-lg">
-          <Plus size={20} />
+      <Link href="/create" className="flex flex-col items-center justify-center gap-2 text-[12px] leading-[16px] font-medium py-2">
+        <div className="p-4 rounded-full bg-gradient-to-r from-[var(--accent-orange)] to-[var(--accent-coral)] text-white shadow-lg hover:shadow-xl transition-all">
+          <Plus size={24} />
         </div>
-        <span className="text-[var(--primary-600)] font-semibold">Crear</span>
+        <span className="text-[var(--accent-orange)] font-semibold">Crear</span>
       </Link>
       
       {items.slice(2).map((it) => {
@@ -50,9 +50,9 @@ export function BottomNav() {
         const active = pathname === href;
         const Icon = it.icon;
         return (
-          <Link key={it.href} href={href} className="flex flex-col items-center justify-center gap-1 text-[11px] leading-[14px] font-medium py-2">
-            <div className={`p-2 rounded-full transition-all ${active ? 'bg-[var(--primary-600)] text-white' : 'text-[var(--fg-2)]'}`}>
-              <Icon size={18} />
+          <Link key={it.href} href={href} className="flex flex-col items-center justify-center gap-2 text-[12px] leading-[16px] font-medium py-2">
+            <div className={`p-3 rounded-full transition-all ${active ? 'bg-[var(--primary-600)] text-white shadow-md' : 'text-[var(--fg-2)] hover:bg-[var(--bg-elev)]'}`}>
+              <Icon size={20} />
             </div>
             <span className={active ? "text-[var(--primary-600)]" : "text-[var(--fg-2)]"}>{it.label}</span>
           </Link>
