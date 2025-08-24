@@ -39,10 +39,10 @@ export function BottomNav() {
       
       {/* Centro - Botón Crear */}
       <Link href="/create" className="flex flex-col items-center justify-center gap-2 text-[12px] leading-[16px] font-medium py-2">
-        <div className="p-4 rounded-full bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-indigo)] text-white shadow-lg hover:shadow-xl transition-all">
+        <div className="p-4 rounded-full bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-emerald)] text-white shadow-lg hover:shadow-xl transition-all">
           <Plus size={24} />
         </div>
-        <span className="text-[var(--accent-blue)] font-semibold">Crear</span>
+        <span className="text-[var(--accent-green)] font-semibold">Crear</span>
       </Link>
       
       {items.slice(2).map((it) => {

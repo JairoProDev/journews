@@ -11,14 +11,11 @@ export default function Home() {
     track("view_home");
   }, []);
   return (
-    <div className="space-y-8">
-      {/* Feed Contextual Inteligente - NUESTRA INNOVACIÓN */}
-      <ContextualFeed />
-      
-      {/* Feed Tradicional */}
+    <div className="space-y-4">
+      {/* Feed Estilo TikTok - UN POST POR PANTALLA */}
       <div className="space-y-4">
         <h3 className="text-[24px] leading-[32px] font-bold font-serif text-[var(--fg)]">
-          Últimas Noticias
+          Tu Feed Personal
         </h3>
         <PiecesByFormat type="all" />
       </div>

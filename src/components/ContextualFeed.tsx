@@ -25,7 +25,7 @@ const contextualTopics: ContextualTopic[] = [
     status: "live",
     description: "Sigue el conteo en tiempo real con análisis en vivo",
     stats: { videos: 5, podcasts: 3, articles: 12, creators: 8 },
-    color: "from-[var(--accent-blue)]/20 to-[var(--accent-indigo)]/20",
+    color: "from-[var(--accent-green)]/20 to-[var(--accent-emerald)]/20",
     icon: <Clock className="w-4 h-4" />
   },
   {
@@ -34,7 +34,7 @@ const contextualTopics: ContextualTopic[] = [
     status: "trending",
     description: "Últimas noticias y análisis del cambio climático",
     stats: { videos: 8, podcasts: 5, articles: 25, creators: 15 },
-    color: "from-[var(--primary-600)]/20 to-[var(--accent-sky)]/20",
+    color: "from-[var(--primary-600)]/20 to-[var(--accent-teal)]/20",
     icon: <TrendingUp className="w-4 h-4" />
   },
   {
@@ -43,7 +43,7 @@ const contextualTopics: ContextualTopic[] = [
     status: "breaking",
     description: "Avances en inteligencia artificial que cambiarán el mundo",
     stats: { videos: 12, podcasts: 8, articles: 18, creators: 22 },
-    color: "from-[var(--accent-indigo)]/20 to-[var(--accent-sky)]/20",
+    color: "from-[var(--accent-emerald)]/20 to-[var(--accent-teal)]/20",
     icon: <Zap className="w-4 h-4" />
   },
   {
@@ -52,7 +52,7 @@ const contextualTopics: ContextualTopic[] = [
     status: "context",
     description: "Mercados, tendencias y análisis económico",
     stats: { videos: 6, podcasts: 4, articles: 15, creators: 12 },
-    color: "from-[var(--accent-sky)]/20 to-[var(--accent-blue)]/20",
+    color: "from-[var(--accent-teal)]/20 to-[var(--accent-green)]/20",
     icon: <Globe className="w-4 h-4" />
   }
 ];
@@ -86,16 +86,16 @@ export function ContextualFeed() {
               </div>
               <div className="flex items-center gap-2">
                 <div className={`w-2 h-2 rounded-full ${
-                  topic.status === "live" ? "bg-[var(--accent-blue)] animate-pulse" :
+                  topic.status === "live" ? "bg-[var(--accent-green)] animate-pulse" :
                   topic.status === "trending" ? "bg-[var(--primary-600)]" :
                   topic.status === "breaking" ? "bg-[var(--danger)]" :
-                  "bg-[var(--accent-sky)]"
+                  "bg-[var(--accent-teal)]"
                 }`}></div>
                 <span className={`text-[12px] font-bold uppercase ${
-                  topic.status === "live" ? "text-[var(--accent-blue)]" :
+                  topic.status === "live" ? "text-[var(--accent-green)]" :
                   topic.status === "trending" ? "text-[var(--primary-600)]" :
                   topic.status === "breaking" ? "text-[var(--danger)]" :
-                  "text-[var(--accent-sky)]"
+                  "text-[var(--accent-teal)]"
                 }`}>
                   {topic.status === "live" ? "EN VIVO" :
                    topic.status === "trending" ? "TENDENCIA" :
@@ -136,7 +136,7 @@ export function ContextualFeed() {
         <p className="text-[15px] text-[var(--fg-2)] mb-4">
           Explora temas en profundidad con nuestra función de "Tema Hub" inteligente
         </p>
-        <button className="px-6 py-3 bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-indigo)] text-white rounded-xl font-semibold hover:from-[var(--accent-indigo)] hover:to-[var(--accent-blue)] transition-all shadow-lg">
+        <button className="px-6 py-3 bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-emerald)] text-white rounded-xl font-semibold hover:from-[var(--accent-emerald)] hover:to-[var(--accent-green)] transition-all shadow-lg">
           Explorar Temas →
         </button>
       </div>

@@ -6,7 +6,7 @@ import { FormatTabs } from "@/components/FormatTabs";
 import { Suspense } from "react";
 import { UserSwitcher } from "@/components/UserSwitcher";
 import { BottomNav } from "@/components/BottomNav";
-import { Search, Home, Tv, Radio, BookOpen, Plus, Bell, MessageCircle } from "lucide-react";
+import { Search, Home, Tv, Radio, BookOpen, Plus, Bell, MessageCircle, User } from "lucide-react";
 
 const inter = Inter({ 
   variable: "--font-sans", 
@@ -41,43 +41,64 @@ export default function RootLayout({
               <div className="p-6">
                 <div className="flex items-center justify-between mb-8">
                   <Link href="/">
-                    <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary-600)] to-[var(--accent-blue)] text-white font-serif font-semibold text-lg tracking-tight">
+                    <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary-600)] to-[var(--accent-green)] text-white font-serif font-semibold text-lg tracking-tight">
                       JOURNEWS
                     </div>
                   </Link>
-                  
-                  {/* Perfil en extremo opuesto */}
-                  <Suspense>
-                    <UserSwitcher />
-                  </Suspense>
                 </div>
                 
                 <nav className="space-y-3">
                   <Link href="/" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-blue)]/10 group-hover:bg-[var(--accent-blue)]/20 transition-colors">
-                      <Home size={20} className="text-[var(--accent-blue)]" />
+                    <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
+                      <Home size={20} className="text-[var(--accent-green)]" />
                     </div>
                     <span>Inicio</span>
                   </Link>
                   <Link href="/tv" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-indigo)]/10 group-hover:bg-[var(--accent-indigo)]/20 transition-colors">
-                      <Tv size={20} className="text-[var(--accent-indigo)]" />
+                    <div className="p-2 rounded-lg bg-[var(--accent-emerald)]/10 group-hover:bg-[var(--accent-emerald)]/20 transition-colors">
+                      <Tv size={20} className="text-[var(--accent-emerald)]" />
                     </div>
                     <span>TV</span>
                   </Link>
                   <Link href="/radio" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-sky)]/10 group-hover:bg-[var(--accent-sky)]/20 transition-colors">
-                      <Radio size={20} className="text-[var(--accent-sky)]" />
+                    <div className="p-2 rounded-lg bg-[var(--accent-teal)]/10 group-hover:bg-[var(--accent-teal)]/20 transition-colors">
+                      <Radio size={20} className="text-[var(--accent-teal)]" />
                     </div>
                     <span>Radio</span>
                   </Link>
                   <Link href="/noticias" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--primary-600)]/10 group-hover:bg-[var(--primary-600)]/20 transition-colors">
+                    <div className="p2 rounded-lg bg-[var(--primary-600)]/10 group-hover:bg-[var(--primary-600)]/20 transition-colors">
                       <BookOpen size={20} className="text-[var(--primary-600)]" />
                     </div>
                     <span>Revista</span>
                   </Link>
-                  <Link href="/create" className="flex items-center gap-4 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-indigo)] text-white hover:from-[var(--accent-indigo)] hover:to-[var(--accent-blue)] transition-all text-[16px] font-semibold mt-6 shadow-lg">
+                  
+                  {/* Separador */}
+                  <div className="border-t border-[var(--border)] my-4"></div>
+                  
+                  {/* Perfil y Social */}
+                  <div className="space-y-3">
+                    <Link href="/perfil" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
+                      <div className="p-2 rounded-lg bg-[var(--primary-600)]/10 group-hover:bg-[var(--primary-600)]/20 transition-colors">
+                        <User size={20} className="text-[var(--primary-600)]" />
+                      </div>
+                      <span>Perfil</span>
+                    </Link>
+                    <Link href="/mensajes" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
+                      <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
+                        <MessageCircle size={20} className="text-[var(--accent-green)]" />
+                      </div>
+                      <span>Mensajes</span>
+                    </Link>
+                    <Link href="/notificaciones" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-all text-[16px] font-medium group">
+                      <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
+                        <Bell size={20} className="text-[var(--accent-green)]" />
+                      </div>
+                      <span>Notificaciones</span>
+                    </Link>
+                  </div>
+                  
+                  <Link href="/create" className="flex items-center gap-4 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-emerald)] text-white hover:from-[var(--accent-emerald)] hover:to-[var(--accent-green)] transition-all text-[16px] font-semibold mt-6 shadow-lg">
                     <Plus size={20} />
                     <span>Crear</span>
                   </Link>
@@ -95,9 +116,9 @@ export default function RootLayout({
                     <input 
                       type="text" 
                       placeholder="¿Qué noticia te interesa hoy? Busca por tema, creador o palabra clave..."
-                      className="w-full pl-14 pr-6 py-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:border-[var(--accent-blue)] transition-all"
+                      className="w-full pl-14 pr-6 py-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] focus:border-[var(--accent-green)] transition-all"
                     />
-                    <button className="absolute right-3 top-1/2 -translate-y-1/2 px-4 py-2 bg-[var(--accent-blue)] text-white rounded-xl font-medium hover:bg-[var(--accent-indigo)] transition-colors">
+                    <button className="absolute right-3 top-1/2 -translate-y-1/2 px-4 py-2 bg-[var(--accent-green)] text-white rounded-xl font-medium hover:bg-[var(--accent-emerald)] transition-colors">
                       Buscar
                     </button>
                   </div>
@@ -117,10 +138,10 @@ export default function RootLayout({
                 <div className="mb-8">
                   <h3 className="text-[20px] font-bold mb-4 text-[var(--fg)]">🎯 Contexto Inteligente</h3>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-blue)]/10 to-[var(--accent-indigo)]/10 border border-[var(--accent-blue)]/20 hover:border-[var(--accent-blue)]/40 transition-all cursor-pointer group">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-green)]/10 to-[var(--accent-emerald)]/10 border border-[var(--accent-green)]/20 hover:border-[var(--accent-green)]/40 transition-all cursor-pointer group">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-2 h-2 rounded-full bg-[var(--accent-blue)] animate-pulse"></div>
-                        <span className="text-[11px] text-[var(--accent-blue)] font-semibold">EN VIVO</span>
+                        <div className="w-2 h-2 rounded-full bg-[var(--accent-green)] animate-pulse"></div>
+                        <span className="text-[11px] text-[var(--accent-green)] font-semibold">EN VIVO</span>
                       </div>
                       <div className="font-bold text-[13px] mb-1">Elecciones Perú 2025</div>
                       <div className="text-[11px] text-[var(--fg-2)] mb-2">Conteo en tiempo real</div>
@@ -129,7 +150,7 @@ export default function RootLayout({
                       </div>
                     </div>
                     
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--primary-600)]/10 to-[var(--accent-sky)]/10 border border-[var(--primary-600)]/20 hover:border-[var(--primary-600)]/40 transition-all cursor-pointer group">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--primary-600)]/10 to-[var(--accent-teal)]/10 border border-[var(--primary-600)]/20 hover:border-[var(--primary-600)]/40 transition-all cursor-pointer group">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-2 h-2 rounded-full bg-[var(--primary-600)]"></div>
                         <span className="text-[11px] text-[var(--primary-600)] font-semibold">TENDENCIA</span>
@@ -141,10 +162,10 @@ export default function RootLayout({
                       </div>
                     </div>
                     
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-indigo)]/10 to-[var(--accent-sky)]/10 border border-[var(--accent-indigo)]/20 hover:border-[var(--accent-indigo)]/40 transition-all cursor-pointer group">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-emerald)]/10 to-[var(--accent-teal)]/10 border border-[var(--accent-emerald)]/20 hover:border-[var(--accent-emerald)]/40 transition-all cursor-pointer group">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-2 h-2 rounded-full bg-[var(--accent-indigo)]"></div>
-                        <span className="text-[11px] text-[var(--accent-indigo)] font-semibold">BREAKING</span>
+                        <div className="w-2 h-2 rounded-full bg-[var(--accent-emerald)]"></div>
+                        <span className="text-[11px] text-[var(--accent-emerald)] font-semibold">BREAKING</span>
                       </div>
                       <div className="font-bold text-[13px] mb-1">Revolución AI 2024</div>
                       <div className="text-[11px] text-[var(--fg-2)] mb-2">Avances en inteligencia artificial</div>
@@ -153,10 +174,10 @@ export default function RootLayout({
                       </div>
                     </div>
                     
-                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-sky)]/10 to-[var(--accent-blue)]/10 border border-[var(--accent-sky)]/20 hover:border-[var(--accent-sky)]/40 transition-all cursor-pointer group">
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-teal)]/10 to-[var(--accent-green)]/10 border border-[var(--accent-teal)]/20 hover:border-[var(--accent-teal)]/40 transition-all cursor-pointer group">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-2 h-2 rounded-full bg-[var(--accent-sky)]"></div>
-                        <span className="text-[11px] text-[var(--accent-sky)] font-semibold">CONTEXTO</span>
+                        <div className="w-2 h-2 rounded-full bg-[var(--accent-teal)]"></div>
+                        <span className="text-[11px] text-[var(--accent-teal)] font-semibold">CONTEXTO</span>
                       </div>
                       <div className="font-bold text-[13px] mb-1">Economía Global</div>
                       <div className="text-[11px] text-[var(--fg-2)] mb-2">Mercados y tendencias</div>
@@ -202,7 +223,7 @@ export default function RootLayout({
                         <div className="font-semibold text-[14px]">Medio Digital</div>
                         <div className="text-[13px] text-[var(--fg-muted)]">@medio_digital</div>
                       </div>
-                                          <button className="px-3 py-1.5 text-[13px] font-medium bg-[var(--accent-blue)] text-white rounded-full hover:bg-[var(--accent-indigo)] transition-colors">
+                                          <button className="px-3 py-1.5 text-[13px] font-medium bg-[var(--accent-green)] text-white rounded-full hover:bg-[var(--accent-emerald)] transition-colors">
                       Seguir
                     </button>
                     </div>
@@ -218,7 +239,7 @@ export default function RootLayout({
             <header className="sticky top-0 z-50 bg-[var(--bg-base)]/95 backdrop-blur border-b border-[var(--border)] p-4">
               <div className="flex items-center justify-between">
                 <Link href="/" className="block">
-                                  <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary-600)] to-[var(--accent-blue)] text-white font-serif font-semibold text-lg tracking-tight">
+                                  <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary-600)] to-[var(--accent-green)] text-white font-serif font-semibold text-lg tracking-tight">
                   JOURNEWS
                 </div>
                 </Link>
@@ -235,7 +256,7 @@ export default function RootLayout({
                                   <input 
                     type="text" 
                     placeholder="¿Qué noticia te interesa hoy?"
-                    className="w-full pl-12 pr-4 py-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:border-[var(--accent-blue)] transition-all"
+                    className="w-full pl-12 pr-4 py-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] focus:border-[var(--accent-green)] transition-all"
                   />
               </div>
             </div>
