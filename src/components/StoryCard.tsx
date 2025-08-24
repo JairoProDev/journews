@@ -53,9 +53,8 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
   const typeLabels = {
     video: "TV",
     audio: "Radio",
-    note: "Noticias",
-    article: "Noticias", 
-    image: "Revista"
+    article: "Revista", 
+    image: "Imágenes"
   };
 
   const TypePill = ({ type }: { type: keyof typeof typeLabels }) => (
@@ -117,9 +116,17 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
 
     if (piece.type === "image" && piece.images) {
       return (
-        {piece.images && piece.images.length > 0 && (
-          <ImageCarousel images={piece.images} title={piece.title} />
-        )}
+        <ImageCarousel images={piece.images} title={piece.title} />
+      );
+    }
+
+    if (piece.type === "article") {
+      return (
+        <div className="bg-[var(--bg-base)] border border-[var(--border)] rounded-lg p-4">
+          <p className="text-[14px] leading-[20px] text-[var(--fg)] line-clamp-4">
+            {piece.content}
+          </p>
+        </div>
       );
     }
 
@@ -163,9 +170,9 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
       <div className="px-4 pb-3">
         {renderMedia()}
         
-        {(piece.type === "note" || piece.type === "article") && piece.contentText && (
-          <div className="text-[15px] leading-[22px] text-[var(--fg-2)] line-clamp-3">
-            {piece.contentText}
+        {piece.type === "article" && piece.content && (
+          <div className="text-[15px] leading-[22px] text-[var(--fg-2)] line-clamp-3 mt-3">
+            {piece.content}
           </div>
         )}
       </div>

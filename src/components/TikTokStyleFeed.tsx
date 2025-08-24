@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import type { Piece } from "@/lib/db";
-import { db, listPieces } from "@/lib/db";
+import type { Piece } from "@/lib/types";
+import { db } from "@/lib/db";
 import { Volume2, VolumeX } from "lucide-react";
 import { CardSkeleton } from "./Skeleton";
 
@@ -18,8 +18,8 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // Simular carga de datos
-    const { items } = listPieces({ type, limit: 50 });
+    // Cargar datos de la nueva estructura
+    const items = db.getPieces(type);
     setPieces(items);
     setLoading(false);
   }, [type]);
