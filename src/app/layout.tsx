@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FormatTabs } from "@/components/FormatTabs";
 import { Suspense } from "react";
 import { UserSwitcher } from "@/components/UserSwitcher";
+import { BottomNav } from "@/components/BottomNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -54,14 +55,7 @@ export default function RootLayout({
             </div>
             {children}
           </main>
-          <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-elev)] h-16 flex items-center justify-around">
-            <Link href="/" className="text-sm">Todos</Link>
-            <Link href="/video" className="text-sm">Video</Link>
-            <Link href="/audio" className="text-sm">Audio</Link>
-            <Link href="/texto" className="text-sm">Texto</Link>
-            <Link href="/imagenes" className="text-sm">Imágenes</Link>
-            <Link href="/create" className="text-sm text-[var(--primary-600)]">Crear</Link>
-          </nav>
+          <BottomNav />
         </div>
       </body>
     </html>
