@@ -66,7 +66,10 @@ export default function CreatePage() {
       const current = localStorage.getItem("jn_user") || "demo_creator";
       const res = await fetch("/api/pieces", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "x-jn-user": current,
+        },
         body: JSON.stringify({
           type,
           title,
@@ -80,11 +83,6 @@ export default function CreatePage() {
             .filter(Boolean),
           location: location || undefined,
         }),
-        // simple header to attribute author in-memory
-        headers: {
-          "Content-Type": "application/json",
-          "x-jn-user": current,
-        },
       });
       const data = await res.json();
       if (!res.ok) throw new Error("Error al crear pieza");

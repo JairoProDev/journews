@@ -3,17 +3,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "Todos" },
-  { href: "/video", label: "Video" },
-  { href: "/audio", label: "Audio" },
-  { href: "/texto", label: "Texto" },
-  { href: "/imagenes", label: "Imágenes" },
+  { href: "/", label: "🏠 Inicio" },
+  { href: "/video", label: "📺 TV" },
+  { href: "/audio", label: "📻 Radio" },
+  { href: "/texto", label: "📰 Periódico" },
+  { href: "/imagenes", label: "📸 Revista" },
 ];
 
 export function FormatTabs() {
   const pathname = usePathname();
   return (
-    <div className="hidden md:flex gap-4 border-b border-[var(--border)]">
+    <div className="hidden md:flex gap-1 p-1 bg-[var(--bg-elev)] rounded-xl">
       {items.map((it) => {
         const active = pathname === it.href;
         return (
@@ -21,10 +21,10 @@ export function FormatTabs() {
             key={it.href}
             href={it.href}
             className={
-              "px-3 h-10 inline-flex items-center text-sm border-b-2 " +
+              "px-4 py-2 inline-flex items-center text-[14px] font-medium rounded-lg transition-all " +
               (active
-                ? "border-[var(--primary-600)] text-[var(--primary-600)]"
-                : "border-transparent text-[var(--fg-2)] hover:text-[var(--fg)]")
+                ? "bg-[var(--primary-600)] text-white shadow-md"
+                : "text-[var(--fg-2)] hover:text-[var(--fg)] hover:bg-white/50")
             }
           >
             {it.label}

@@ -1,27 +1,37 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Video, AudioLines, Images, Type, PlusCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Home, Tv, Radio, BookOpen, User } from "lucide-react";
 
 const items = [
-  { href: "/", label: "Todos", icon: Home },
-  { href: "/video", label: "Video", icon: Video },
-  { href: "/audio", label: "Audio", icon: AudioLines },
-  { href: "/texto", label: "Texto", icon: Type },
-  { href: "/imagenes", label: "Imágenes", icon: Images },
-  { href: "/create", label: "Crear", icon: PlusCircle },
+  { href: "/", label: "Inicio", icon: Home },
+  { href: "/video", label: "TV", icon: Tv },
+  { href: "/audio", label: "Radio", icon: Radio },
+  { href: "/texto", label: "Periódico", icon: BookOpen },
+  { href: "/perfil", label: "Perfil", icon: User, dynamic: true },
 ];
 
 export function BottomNav() {
   const pathname = usePathname();
+  const [userHandle, setUserHandle] = useState("perfil");
+  
+  useEffect(() => {
+    const handle = localStorage.getItem("jn_user") || "demo_creator";
+    setUserHandle(handle);
+  }, []);
+  
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-elev)] h-16 flex items-center justify-around">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-base)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-base)]/90 h-20 safe-area-pb flex items-center justify-around">
       {items.map((it) => {
-        const active = pathname === it.href;
+        const href = it.dynamic ? `/u/${userHandle}` : it.href;
+        const active = pathname === href || (it.href === "/" && pathname === "/");
         const Icon = it.icon;
         return (
-          <Link key={it.href} href={it.href} className="flex flex-col items-center justify-center gap-1 text-[12px] leading-[16px]">
-            <Icon size={20} color={active ? "var(--primary-600)" : "var(--fg-2)"} />
+          <Link key={it.href} href={href} className="flex flex-col items-center justify-center gap-1 text-[11px] leading-[14px] font-medium py-2">
+            <div className={`p-2 rounded-full transition-all ${active ? 'bg-[var(--primary-600)] text-white' : 'text-[var(--fg-2)]'}`}>
+              <Icon size={18} />
+            </div>
             <span className={active ? "text-[var(--primary-600)]" : "text-[var(--fg-2)]"}>{it.label}</span>
           </Link>
         );
