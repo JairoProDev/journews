@@ -1,7 +1,7 @@
 :root {
   /* Surfaces */
   --bg-base: #F5E6D3; /* beige intenso vibrante */
-  --bg-elev: #FDF8F0; /* carta elevada cálida */
+  --bg-elev: #FEFCF8; /* carta elevada más clara y profesional */
   --bg-inverse: #0f172a;
 
   /* Text */
@@ -19,9 +19,9 @@
   --primary-100: #d7edea;
   
   /* Accent Colors */
-  --accent-orange: #FF6B35;
-  --accent-coral: #FF8E72;
-  --accent-warm: #FFB347;
+  --accent-blue: #2563EB;
+  --accent-indigo: #4F46E5;
+  --accent-sky: #0EA5E9;
 
   /* Semantic */
   --success: #16a34a;
