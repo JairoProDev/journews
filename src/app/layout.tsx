@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import { FormatTabs } from "@/components/FormatTabs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +26,34 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
+          <header className="sticky top-0 z-[100] border-b border-[var(--border)] bg-[var(--bg-elev)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-elev)]/80">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 h-14 flex items-center justify-between">
+              <Link href="/" className="font-semibold">JourNews</Link>
+              <nav className="hidden md:flex gap-4 text-sm">
+                <Link href="/">Todos</Link>
+                <Link href="/video">Video</Link>
+                <Link href="/audio">Audio</Link>
+                <Link href="/texto">Texto</Link>
+                <Link href="/imagenes">Imágenes</Link>
+              </nav>
+            </div>
+          </header>
+          <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 py-4">
+            <div className="hidden md:block mb-4">
+              <FormatTabs />
+            </div>
+            {children}
+          </main>
+          <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-elev)] h-16 flex items-center justify-around">
+            <Link href="/" className="text-sm">Todos</Link>
+            <Link href="/video" className="text-sm">Video</Link>
+            <Link href="/audio" className="text-sm">Audio</Link>
+            <Link href="/texto" className="text-sm">Texto</Link>
+            <Link href="/imagenes" className="text-sm">Imágenes</Link>
+          </nav>
+        </div>
       </body>
     </html>
   );

@@ -1,0 +1,56 @@
+:root {
+  /* Surfaces */
+  --bg-base: #fff9f1;
+  --bg-elev: #fffcf7;
+  --bg-inverse: #0f172a;
+
+  /* Text */
+  --fg: #0b1120;
+  --fg-2: #334155;
+  --fg-muted: #64748b;
+
+  /* Borders / dividers */
+  --border: #e2e8f0;
+  --divider: #f1f5f9;
+
+  /* Brand (Trust - Blue) */
+  --primary-600: #1d4ed8;
+  --primary-500: #3b82f6;
+  --primary-100: #dbeafe;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --info: #0284c7;
+
+  /* Credibility */
+  --cred-low: #ef4444;
+  --cred-med: #f59e0b;
+  --cred-high: #22c55e;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-2xl: 24px;
+
+  /* Shadows */
+  --elev-1: 0 1px 2px rgba(15, 17, 42, 0.06);
+  --elev-2: 0 4px 10px rgba(15, 17, 42, 0.08);
+  --elev-3: 0 10px 24px rgba(15, 17, 42, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base: #0f172a;
+    --bg-elev: #0b1227;
+    --fg: #f8fafc;
+    --fg-2: #e2e8f0;
+    --fg-muted: #94a3b8;
+    --border: #1f2937;
+    --divider: #111827;
+  }
+}
+
+
