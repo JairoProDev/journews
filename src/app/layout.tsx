@@ -4,9 +4,11 @@ import "./globals.css";
 import Link from "next/link";
 import { FormatTabs } from "@/components/FormatTabs";
 import { Suspense } from "react";
-import { ProfileMenu } from "@/components/ProfileMenu";
+import { Sidebar } from "@/components/Sidebar";
 import { BottomNav } from "@/components/BottomNav";
-import { Search, Home, Tv, Radio, BookOpen, Plus, Bell, MessageCircle, User } from "lucide-react";
+import { ProfileMenu } from "@/components/ProfileMenu";
+import { SearchBox } from "@/components/SearchBox";
+import { Search } from "lucide-react";
 import { StatusPill } from "@/components/StatusPill";
 
 const inter = Inter({ 
@@ -36,93 +38,15 @@ export default function RootLayout({
       <body className={`${inter.variable} ${newsreader.variable} font-sans antialiased`}>
         <div className="min-h-screen">
           {/* Desktop Layout */}
-          <div className="hidden md:grid md:grid-cols-[280px_1fr_320px] md:h-screen">
-            {/* Left Sidebar */}
-            <aside className="border-r border-[var(--border)] bg-[var(--bg-base)] overflow-y-auto">
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-8">
-                  <Link href="/">
-                    <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-[var(--primary-600)] to-[var(--accent-green)] text-white font-serif font-semibold text-lg tracking-tight">
-                      JOURNEWS
-                    </div>
-                  </Link>
-                </div>
-                
-                <nav className="space-y-3">
-                  <Link href="/" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
-                      <Home size={20} className="text-[var(--accent-green)]" />
-                    </div>
-                    <span>Inicio</span>
-                  </Link>
-                  <Link href="/tv" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-emerald)]/10 group-hover:bg-[var(--accent-emerald)]/20 transition-colors">
-                      <Tv size={20} className="text-[var(--accent-emerald)]" />
-                    </div>
-                    <span>TV</span>
-                  </Link>
-                  <Link href="/radio" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p-2 rounded-lg bg-[var(--accent-teal)]/10 group-hover:bg-[var(--accent-teal)]/20 transition-colors">
-                      <Radio size={20} className="text-[var(--accent-teal)]" />
-                    </div>
-                    <span>Radio</span>
-                  </Link>
-                  <Link href="/noticias" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                    <div className="p2 rounded-lg bg-[var(--primary-600)]/10 group-hover:bg-[var(--primary-600)]/20 transition-colors">
-                      <BookOpen size={20} className="text-[var(--primary-600)]" />
-                    </div>
-                    <span>Revista</span>
-                  </Link>
-                  
-                  {/* Separador */}
-                  <div className="border-t border-[var(--border)] my-4"></div>
-                  
-                  {/* Perfil y Social */}
-                  <div className="space-y-3">
-                    <Link href="/perfil" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                      <div className="p-2 rounded-lg bg-[var(--primary-600)]/10 group-hover:bg-[var(--primary-600)]/20 transition-colors">
-                        <User size={20} className="text-[var(--primary-600)]" />
-                      </div>
-                      <span>Perfil</span>
-                    </Link>
-                    <Link href="/mensajes" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--bg-elev)] transition-all text-[16px] font-medium group">
-                      <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
-                        <MessageCircle size={20} className="text-[var(--accent-green)]" />
-                      </div>
-                      <span>Mensajes</span>
-                    </Link>
-                    <Link href="/notificaciones" className="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-all text-[16px] font-medium group">
-                      <div className="p-2 rounded-lg bg-[var(--accent-green)]/10 group-hover:bg-[var(--accent-green)]/20 transition-colors">
-                        <Bell size={20} className="text-[var(--accent-green)]" />
-                      </div>
-                      <span>Notificaciones</span>
-                    </Link>
-                  </div>
-                  
-                  <Link href="/create" className="flex items-center gap-4 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-emerald)] text-white hover:from-[var(--accent-emerald)] hover:to-[var(--accent-green)] transition-all text-[16px] font-semibold mt-6 shadow-lg">
-                    <Plus size={20} />
-                    <span>Crear</span>
-                  </Link>
-                </nav>
-              </div>
-            </aside>
+          <div className="hidden md:grid md:grid-cols-[280px_1fr] xl:grid-cols-[280px_1fr_320px] md:h-screen">
+            <Sidebar />
 
             {/* Center Feed */}
             <main className="border-r border-[var(--border)] bg-[var(--bg-base)] overflow-y-auto">
               {/* Buscador Prominente - Su propia línea */}
               <div className="sticky top-0 z-50 bg-[var(--bg-base)]/95 backdrop-blur border-b border-[var(--border)] p-6">
                 <div className="max-w-2xl mx-auto">
-                  <div className="relative">
-                    <Search size={24} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]" />
-                    <input 
-                      type="text" 
-                      placeholder="¿Qué noticia te interesa hoy?"
-                      className="w-full pl-14 pr-20 py-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:border-[var(--accent-blue)] transition-all"
-                    />
-                    <button className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-[var(--accent-blue)] text-white rounded-xl font-medium hover:bg-[var(--primary-600)] transition-colors" aria-label="Buscar">
-                      <Search size={20} />
-                    </button>
-                  </div>
+                  <SearchBox />
                 </div>
               </div>
               
@@ -134,7 +58,7 @@ export default function RootLayout({
 
             {/* Right Sidebar */
             }
-            <aside className="bg-[var(--bg-base)] overflow-y-auto">
+            <aside className="hidden xl:block bg-[var(--bg-base)] overflow-y-auto">
               <div className="p-6">
                 {/* Contexto - apilado, sin título ni emojis */}
                 <div className="mb-6">

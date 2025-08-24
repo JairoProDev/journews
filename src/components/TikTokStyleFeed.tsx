@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import type { Piece } from "@/lib/db";
 import { db, listPieces } from "@/lib/db";
 import { Volume2, VolumeX } from "lucide-react";
+import { CardSkeleton } from "./Skeleton";
 
 interface TikTokStyleFeedProps {
   type?: "all" | "video" | "audio" | "note" | "article" | "image" | "mixed_text";
@@ -87,8 +88,8 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--accent-green)]"></div>
+      <div className="h-[calc(100vh-180px)] md:h-[calc(100vh-180px)] overflow-hidden rounded-2xl">
+        <CardSkeleton />
       </div>
     );
   }
@@ -104,9 +105,16 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
   const currentPiece = pieces[currentIndex];
 
   return (
-    <div ref={containerRef} className="relative h-[calc(100vh-180px)] md:h-[calc(100vh-180px)] overscroll-contain overflow-hidden rounded-2xl">
+    <div 
+      ref={containerRef} 
+      className="relative h-[calc(100vh-180px)] md:h-[calc(100vh-180px)] overscroll-contain overflow-hidden rounded-2xl"
+      role="region"
+      aria-label="Feed de noticias"
+      aria-live="polite"
+      tabIndex={0}
+    >
       {/* Contador de Posts */}
-      <div className="absolute top-4 right-4 z-10 bg-[var(--bg-elev)]/90 backdrop-blur px-3 py-2 rounded-full text-[14px] font-medium text-[var(--fg-2)]">
+      <div className="absolute top-4 right-4 z-10 bg-[var(--bg-elev)]/90 backdrop-blur px-3 py-2 rounded-full text-[14px] font-medium text-[var(--fg-2)]" aria-label={`Artículo ${currentIndex + 1} de ${pieces.length}`}>
         {currentIndex + 1} de {pieces.length}
       </div>
 
@@ -114,8 +122,9 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
       {currentPiece?.type === "video" ? (
         <button
           onClick={() => setMuted((m) => !m)}
-          className="absolute right-4 top-4 z-10 p-2 rounded-full bg-[var(--bg-elev)]/80 backdrop-blur border border-[var(--border)] text-[var(--fg-2)] hover:text-[var(--fg)]"
+          className="absolute right-4 top-16 z-10 p-2 rounded-full bg-[var(--bg-elev)]/80 backdrop-blur border border-[var(--border)] text-[var(--fg-2)] hover:text-[var(--fg)] focus-visible:ring-2 focus-visible:ring-[var(--accent-green)]"
           aria-label={muted ? "Activar sonido" : "Silenciar"}
+          aria-pressed={!muted}
         >
           {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>
@@ -124,19 +133,16 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
       {/* Pieza actual a pantalla completa */}
       <FullScreenPiece piece={currentPiece} muted={muted} onWheel={handleWheel} />
 
-      {/* Indicador de Progreso */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
-        <div className="flex space-x-1">
-          {pieces.slice(0, Math.min(10, pieces.length)).map((_, index) => (
-            <div
-              key={index}
-              className={`h-1 w-8 rounded-full transition-all ${
-                index === currentIndex
-                  ? "bg-[var(--accent-green)]"
-                  : "bg-[var(--border)]"
-              }`}
-            />
-          ))}
+      {/* Progress Bar */}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 w-64">
+        <div className="bg-black/30 rounded-full h-1 overflow-hidden backdrop-blur" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={pieces.length}>
+          <div 
+            className="h-full bg-[var(--accent-green)] transition-all duration-300 ease-out rounded-full"
+            style={{ width: `${((currentIndex + 1) / pieces.length) * 100}%` }}
+          />
+        </div>
+        <div className="text-center mt-2 text-white/80 text-[11px] font-medium">
+          {currentIndex + 1} de {pieces.length}
         </div>
       </div>
     </div>
@@ -144,31 +150,62 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
 }
 
 function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boolean; onWheel: (e: React.WheelEvent) => void }) {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlayPause = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
   return (
     <div className="h-full w-full" onWheel={onWheel}>
       {/* Media background */}
       {piece.type === "video" && piece.contentUrl ? (
-        <video
-          src={piece.contentUrl}
-          autoPlay
-          muted={muted}
-          loop
-          playsInline
-          className="h-full w-full object-cover"
-        />
+        <div className="relative h-full w-full" onClick={togglePlayPause}>
+          <video
+            ref={videoRef}
+            src={piece.contentUrl}
+            autoPlay
+            muted={muted}
+            loop
+            playsInline
+            className="h-full w-full object-cover cursor-pointer"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            aria-label={`Video: ${piece.title}`}
+          />
+          {/* Play/Pause indicator */}
+          {!isPlaying && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+              <div className="p-4 rounded-full bg-white/90 text-[var(--fg)]">
+                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          )}
+        </div>
       ) : piece.type === "image" && piece.images ? (
-        <img src={piece.images[0]} alt={piece.title} className="h-full w-full object-cover" />
+        <img src={piece.images[0]} alt={piece.title} className="h-full w-full object-cover" loading="lazy" />
       ) : (
         <div className="h-full w-full bg-[var(--bg-elev)] overflow-y-auto">
           <div className="max-w-2xl mx-auto p-6">
-            <h1 className="text-[24px] font-bold text-[var(--fg)] mb-3">{piece.title}</h1>
+            <h1 className="text-[24px] font-bold text-[var(--fg)] mb-3 leading-tight tracking-tight">{piece.title}</h1>
             {piece.contentText ? (
               <p className="text-[16px] leading-[26px] text-[var(--fg-2)] whitespace-pre-wrap">{piece.contentText}</p>
             ) : null}
             {piece.type === "audio" && piece.contentUrl ? (
-              <div className="mt-4 bg-[var(--bg-base)] rounded-xl border border-[var(--border)] p-4">
-                <audio controls className="w-full">
+              <div className="mt-6 bg-[var(--bg-base)] rounded-xl border border-[var(--border)] p-4">
+                <audio controls className="w-full" preload="metadata">
                   <source src={piece.contentUrl} />
+                  Tu navegador no soporta el elemento de audio.
                 </audio>
               </div>
             ) : null}
@@ -176,31 +213,33 @@ function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boole
         </div>
       )}
 
-      {/* Overlay de metadatos y tags */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col">
-        <div className="p-4 md:p-6 bg-gradient-to-b from-black/25 to-transparent text-white">
-          <div className="max-w-2xl">
-            <div className="text-[13px] opacity-90">{piece.type.toUpperCase()}</div>
-            <h2 className="text-[20px] md:text-[24px] font-bold leading-tight drop-shadow">{piece.title}</h2>
+      {/* Overlay solo para video/imagen con metadatos */}
+      {(piece.type === "video" || piece.type === "image") && (
+        <div className="pointer-events-none absolute inset-0 flex flex-col">
+          <div className="p-4 md:p-6 bg-gradient-to-b from-black/70 via-black/20 to-transparent text-white">
+            <div className="max-w-2xl">
+              <div className="text-[13px] opacity-90 font-semibold tracking-wide uppercase">{piece.type}</div>
+              <h2 className="text-[20px] md:text-[24px] font-bold leading-tight drop-shadow-lg line-clamp-2">{piece.title}</h2>
+            </div>
+          </div>
+          <div className="mt-auto p-4 md:p-6 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
+            <div className="max-w-2xl flex flex-wrap gap-2">
+              {piece.topicTitle ? (
+                <a href={`/t/${encodeURIComponent((piece.topicTitle || "tema").toLowerCase())}`} className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 text-[12px] text-[var(--primary-600)] font-semibold shadow-lg">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary-600)]"></span>
+                  {piece.topicTitle}
+                </a>
+              ) : null}
+              {piece.tags?.slice(0, 4).map((t, i) => (
+                <a key={i} href={`/tag/${encodeURIComponent(t.toLowerCase())}`} className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/90 text-[12px] text-[var(--fg)] font-medium shadow-lg">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-green)]"></span>
+                  {t}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="mt-auto p-4 md:p-6">
-          <div className="max-w-2xl flex flex-wrap gap-2">
-            {piece.topicTitle ? (
-              <a href={`/t/${encodeURIComponent((piece.topicTitle || "tema").toLowerCase())}`} className="pointer-events-auto inline-flex items-center gap-1 px-2 py-1 rounded bg-white/90 text-[12px] text-[var(--primary-600)] font-medium">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary-600)]"></span>
-                {piece.topicTitle}
-              </a>
-            ) : null}
-            {piece.tags?.slice(0, 4).map((t, i) => (
-              <a key={i} href={`/tag/${encodeURIComponent(t.toLowerCase())}`} className="pointer-events-auto inline-flex items-center gap-1 px-2 py-1 rounded bg-white/80 text-[12px] text-[var(--fg)]">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]"></span>
-                {t}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

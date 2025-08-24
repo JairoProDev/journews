@@ -2,6 +2,8 @@ import type { Piece } from "@/lib/db";
 import { db } from "@/lib/db";
 import { CreatorBadge } from "./CreatorBadge";
 import { CredibilityMeter } from "./CredibilityMeter";
+import { TagChip } from "./TagChip";
+import { formatRelativeTime } from "@/utils/time";
 
 export function PieceCard({ piece }: { piece: Piece }) {
   const creator = db.profiles.find((p) => p.id === piece.creatorId);
@@ -25,7 +27,7 @@ export function PieceCard({ piece }: { piece: Piece }) {
               <span className="text-[15px] font-bold text-[var(--fg)] truncate">{creator?.handle || "creator"}</span>
               <CreatorBadge verified={creator?.role === "verified"} />
               <span className="text-[13px] text-[var(--fg-muted)]">·</span>
-              <span className="text-[13px] text-[var(--fg-muted)]">2h</span>
+              <span className="text-[13px] text-[var(--fg-muted)]">{formatRelativeTime(piece.createdAt)}</span>
             </div>
             <div className="flex items-center gap-2 text-[13px] text-[var(--fg-muted)]">
               <span>{typeLabels[piece.type]}</span>
@@ -70,19 +72,10 @@ export function PieceCard({ piece }: { piece: Piece }) {
       <footer className="px-4 pb-4">
         <div className="flex items-center gap-2 mb-3 flex-wrap">
           {piece.topicTitle ? (
-            <a href={`/t/${encodeURIComponent((piece.topicTitle || "tema").toLowerCase())}`} className="px-2 py-1 rounded bg-[var(--primary-100)] text-[12px] text-[var(--primary-600)] font-medium hover:bg-[var(--primary-600)] hover:text-white transition-colors">
-              {piece.topicTitle}
-            </a>
+            <TagChip tag={piece.topicTitle} variant="solid" type="topic" />
           ) : null}
           {piece.tags?.slice(0, 3).map((t, i) => (
-            <a
-              key={i}
-              href={`/tag/${encodeURIComponent(t.toLowerCase())}`}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--bg-base)] text-[12px] text-[var(--fg-2)] border border-[var(--border)] hover:bg-[var(--bg-elev)] hover:text-[var(--fg)] transition-colors"
-            >
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]"></span>
-              <span className="font-medium">{t}</span>
-            </a>
+            <TagChip key={i} tag={t} variant="ghost" type="tag" />
           ))}
         </div>
         
