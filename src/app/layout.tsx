@@ -36,9 +36,9 @@ export default function RootLayout({
               <Link href="/" className="font-semibold">JourNews</Link>
               <nav className="hidden md:flex gap-4 text-sm">
                 <Link href="/">Todos</Link>
-                <Link href="/video">Video</Link>
-                <Link href="/audio">Audio</Link>
-                <Link href="/texto">Texto</Link>
+                <Link href="/video">TV</Link>
+                <Link href="/audio">Radio</Link>
+                <Link href="/texto">Periódico</Link>
                 <Link href="/imagenes">Imágenes</Link>
                 <Link href="/create" className="text-[var(--primary-600)] font-medium">Crear</Link>
               </nav>

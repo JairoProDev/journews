@@ -18,4 +18,5 @@
 body {
   background: var(--bg-base);
   color: var(--fg);
+  color-scheme: light;
 }

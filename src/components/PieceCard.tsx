@@ -24,7 +24,7 @@ export function PieceCard({ piece }: { piece: Piece }) {
       </header>
       <div className="">
         {piece.type === "video" && piece.contentUrl ? (
-          <video controls playsInline className="w-full max-h-[60vh] bg-black">
+          <video controls playsInline className="w-full max-h-[480px] bg-black rounded-none">
             <source src={piece.contentUrl} />
           </video>
         ) : null}
@@ -36,7 +36,7 @@ export function PieceCard({ piece }: { piece: Piece }) {
         {piece.type === "image" && piece.images ? (
           <div className="grid gap-2 p-2">
             {piece.images.map((src, i) => (
-              <img key={i} src={src} alt={piece.title} className="w-full rounded-[var(--radius-md)]" />
+              <img key={i} src={src} alt={piece.title} className="w-full max-h-[480px] object-cover rounded-[var(--radius-md)]" />
             ))}
           </div>
         ) : null}

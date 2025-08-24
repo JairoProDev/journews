@@ -4,7 +4,7 @@ Webapp responsiva: feed por formatos, creación de piezas y anuncios nativos.
 
 ### Rutas clave
 - `/` Todos
-- `/video`, `/audio`, `/texto`, `/imagenes`
+- `/tv`, `/radio`, `/periodico`, `/imagenes`
 - `/create` (subida)
 - `/t/[slug]` (Tema básico)
 
