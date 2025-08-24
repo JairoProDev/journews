@@ -1,10 +1,19 @@
 import type { Piece } from "@/lib/db";
+import { db } from "@/lib/db";
+import { CreatorBadge } from "./CreatorBadge";
+import { CredibilityMeter } from "./CredibilityMeter";
 
 export function PieceCard({ piece }: { piece: Piece }) {
   return (
     <article className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elev)] shadow-[var(--elev-1)] overflow-hidden">
-      <header className="p-4">
-        <div className="text-[12px] leading-[16px] text-[var(--fg-muted)] capitalize">{piece.type}</div>
+      <header className="p-4 grid gap-1">
+        <div className="flex items-center justify-between">
+          <div className="text-[12px] leading-[16px] text-[var(--fg-muted)] capitalize">{piece.type}</div>
+          <div className="flex items-center gap-2">
+            <CreatorBadge verified={db.profiles.find((p) => p.id === piece.creatorId)?.role === "verified"} />
+            <CredibilityMeter score={db.profiles.find((p) => p.id === piece.creatorId)?.credibilityScore || 0} />
+          </div>
+        </div>
         <h3 className="text-[16px] leading-[24px] font-medium">{piece.title}</h3>
       </header>
       <div className="">

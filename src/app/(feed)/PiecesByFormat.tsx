@@ -14,7 +14,7 @@ export function PiecesByFormat({ type }: { type: string }) {
   return (
     <div className="grid gap-4 pb-20 md:pb-0">
       {items.map((p, idx) => {
-        const showAd = idx !== 0 && idx % 8 === 0;
+        const showAd = shouldShowAd("feed_card", idx);
         return (
           <div key={p.id} className="grid gap-4">
             {showAd ? (
@@ -43,6 +43,22 @@ export function PiecesByFormat({ type }: { type: string }) {
       })}
     </div>
   );
+}
+
+function shouldShowAd(slot: string, index: number) {
+  if (index === 0) return false;
+  const key = `jn_cap_${slot}`;
+  const day = new Date().toISOString().slice(0, 10);
+  const raw = typeof window !== "undefined" ? window.localStorage.getItem(key) : null;
+  let state: { day: string; count: number } = raw ? JSON.parse(raw) : { day, count: 0 };
+  if (state.day !== day) state = { day, count: 0 };
+  const interval = 8;
+  const willShow = index % interval === 0 && state.count < 3;
+  if (willShow && typeof window !== "undefined") {
+    state.count += 1;
+    window.localStorage.setItem(key, JSON.stringify(state));
+  }
+  return willShow;
 }
 
 

@@ -226,4 +226,19 @@ export function insertPiece(input: Omit<Piece, "id" | "slug" | "createdAt">): Pi
   return piece;
 }
 
+export function getOrCreateProfileByHandle(handle: string, role: ProfileRole = "user"): Profile {
+  let profile = profiles.find((p) => p.handle === handle);
+  if (!profile) {
+    profile = {
+      id: randomId("u"),
+      handle,
+      role,
+      credibilityScore: 0,
+    };
+    profiles.push(profile);
+  }
+  return profile;
+}
+
+
 

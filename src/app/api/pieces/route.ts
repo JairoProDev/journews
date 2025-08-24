@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { db, insertPiece, listPieces, type PieceType } from "@/lib/db";
+import { db, insertPiece, listPieces, type PieceType, getOrCreateProfileByHandle } from "@/lib/db";
 import { createPieceSchema } from "@/lib/validators";
 
 export async function GET(req: NextRequest) {
@@ -21,6 +21,8 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: parsed.error.flatten() }, { status: 400 });
   }
   const input = parsed.data;
+  const authorHeader = req.headers.get("x-jn-user") || "anon";
+  const profile = getOrCreateProfileByHandle(authorHeader, "creator");
   const piece = insertPiece({
     type: input.type,
     title: input.title,
@@ -32,7 +34,7 @@ export async function POST(req: NextRequest) {
     topicTitle: input.topicTitle,
     tags: input.tags,
     location: input.location,
-    creatorId: db.profiles[0]?.id || "u_demo",
+    creatorId: profile.id,
     visibility: "public",
   });
   return Response.json({ ok: true, slug: piece.slug });

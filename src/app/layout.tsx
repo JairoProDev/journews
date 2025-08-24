@@ -37,6 +37,7 @@ export default function RootLayout({
                 <Link href="/audio">Audio</Link>
                 <Link href="/texto">Texto</Link>
                 <Link href="/imagenes">Imágenes</Link>
+                <Link href="/create" className="text-[var(--primary-600)] font-medium">Crear</Link>
               </nav>
             </div>
           </header>
@@ -52,6 +53,7 @@ export default function RootLayout({
             <Link href="/audio" className="text-sm">Audio</Link>
             <Link href="/texto" className="text-sm">Texto</Link>
             <Link href="/imagenes" className="text-sm">Imágenes</Link>
+            <Link href="/create" className="text-sm text-[var(--primary-600)]">Crear</Link>
           </nav>
         </div>
       </body>
