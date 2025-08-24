@@ -4,7 +4,7 @@ import { createPieceSchema } from "@/lib/validators";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const typeParam = (searchParams.get("type") || "all") as PieceType | "all";
+  const typeParam = (searchParams.get("type") || "all") as PieceType | "all" | "mixed_text";
   const cursor = searchParams.get("cursor");
   const { items, nextCursor } = listPieces({
     type: typeParam,

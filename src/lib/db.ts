@@ -198,7 +198,7 @@ export const db = {
 };
 
 export function listPieces(opts: {
-  type?: PieceType | "all";
+  type?: PieceType | "all" | "mixed_text";
   cursor?: number; // timestamp ms; return older than cursor
   limit?: number;
 }): { items: Piece[]; nextCursor: number | null } {
@@ -206,7 +206,9 @@ export function listPieces(opts: {
   let filtered = pieces
     .filter((p) => p.visibility === "public")
     .sort((a, b) => b.createdAt - a.createdAt);
-  if (type !== "all") {
+  if (type === "mixed_text") {
+    filtered = filtered.filter((p) => p.type === "note" || p.type === "article" || p.type === "image");
+  } else if (type !== "all") {
     filtered = filtered.filter((p) => p.type === type);
   }
   if (cursor) {

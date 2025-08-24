@@ -10,7 +10,7 @@ type Response = { items: Piece[]; nextCursor: number | null };
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
-export function PiecesByFormat({ type }: { type: string }) {
+export function PiecesByFormat({ type }: { type: "all" | "video" | "audio" | "note" | "article" | "image" | "mixed_text" }) {
   const { data } = useSWR<Response>(`/api/pieces?type=${type}`, fetcher);
   const items = data?.items ?? [];
   return (
