@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { FormatTabs } from "@/components/FormatTabs";
+import { Suspense } from "react";
+import { UserSwitcher } from "@/components/UserSwitcher";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,6 +41,11 @@ export default function RootLayout({
                 <Link href="/imagenes">Imágenes</Link>
                 <Link href="/create" className="text-[var(--primary-600)] font-medium">Crear</Link>
               </nav>
+              <div className="ml-4">
+                <Suspense>
+                  <UserSwitcher />
+                </Suspense>
+              </div>
             </div>
           </header>
           <main className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 py-4">
