@@ -1,6 +1,6 @@
 interface StatusPillProps {
   status: "live" | "trending" | "breaking" | "context" | "alert";
-  children: React.ReactNode;
+  children?: React.ReactNode;
   animate?: boolean;
 }
 
