@@ -74,8 +74,15 @@ export function PieceCard({ piece }: { piece: Piece }) {
               {piece.topicTitle}
             </a>
           ) : null}
-          {piece.tags?.slice(0, 2).map((t, i) => (
-            <span key={i} className="px-2 py-1 rounded bg-[var(--bg-base)] text-[12px] text-[var(--fg-2)] border border-[var(--border)]">#{t}</span>
+          {piece.tags?.slice(0, 3).map((t, i) => (
+            <a
+              key={i}
+              href={`/tag/${encodeURIComponent(t.toLowerCase())}`}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[var(--bg-base)] text-[12px] text-[var(--fg-2)] border border-[var(--border)] hover:bg-[var(--bg-elev)] hover:text-[var(--fg)] transition-colors"
+            >
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]"></span>
+              <span className="font-medium">{t}</span>
+            </a>
           ))}
         </div>
         

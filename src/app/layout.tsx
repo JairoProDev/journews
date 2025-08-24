@@ -116,9 +116,9 @@ export default function RootLayout({
                     <input 
                       type="text" 
                       placeholder="¿Qué noticia te interesa hoy? Busca por tema, creador o palabra clave..."
-                      className="w-full pl-14 pr-6 py-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-green)] focus:border-[var(--accent-green)] transition-all"
+                      className="w-full pl-14 pr-28 py-4 rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-elev)] text-[16px] focus:outline-none focus:ring-2 focus:ring-[var(--accent-blue)] focus:border-[var(--accent-blue)] transition-all"
                     />
-                    <button className="absolute right-3 top-1/2 -translate-y-1/2 px-4 py-2 bg-[var(--accent-green)] text-white rounded-xl font-medium hover:bg-[var(--accent-emerald)] transition-colors">
+                    <button className="absolute right-3 top-1/2 -translate-y-1/2 px-4 py-2 bg-[var(--accent-blue)] text-white rounded-xl font-medium hover:bg-[var(--primary-600)] transition-colors">
                       Buscar
                     </button>
                   </div>
@@ -131,13 +131,13 @@ export default function RootLayout({
               </div>
             </main>
 
-            {/* Right Sidebar */}
+            {/* Right Sidebar */
+            }
             <aside className="bg-[var(--bg-base)] overflow-y-auto">
               <div className="p-6">
-                {/* Feed Contextual Inteligente - INNOVACIÓN PROPIA */}
-                <div className="mb-8">
-                  <h3 className="text-[20px] font-bold mb-4 text-[var(--fg)]">🎯 Contexto Inteligente</h3>
-                  <div className="grid grid-cols-2 gap-3">
+                {/* Contexto - apilado, sin título ni emojis */}
+                <div className="mb-6">
+                  <div className="space-y-3">
                     <div className="p-3 rounded-xl bg-gradient-to-br from-[var(--accent-green)]/10 to-[var(--accent-emerald)]/10 border border-[var(--accent-green)]/20 hover:border-[var(--accent-green)]/40 transition-all cursor-pointer group">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-2 h-2 rounded-full bg-[var(--accent-green)] animate-pulse"></div>
@@ -188,9 +188,9 @@ export default function RootLayout({
                   </div>
                 </div>
                 
-                {/* Última Hora - Nuevo Componente */}
+                {/* Última Hora */}
                 <div className="mb-6">
-                  <h3 className="text-[18px] font-bold mb-4 text-[var(--fg)]">🚨 Última Hora</h3>
+                  <h3 className="text-[18px] font-bold mb-4 text-[var(--fg)]">Última Hora</h3>
                   <div className="space-y-3">
                     <div className="p-3 rounded-xl bg-gradient-to-r from-[var(--danger)]/10 to-[var(--danger)]/5 border border-[var(--danger)]/20 hover:border-[var(--danger)]/40 transition-all cursor-pointer">
                       <div className="flex items-center gap-2 mb-2">
