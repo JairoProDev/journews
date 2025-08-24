@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import { FormatTabs } from "@/components/FormatTabs";
 import { Suspense } from "react";
 import { Sidebar } from "@/components/Sidebar";
 import { BottomNav } from "@/components/BottomNav";
 import { ProfileMenu } from "@/components/ProfileMenu";
 import { SearchBox } from "@/components/SearchBox";
+import { FormatTabs } from "@/components/FormatTabs";
+import { LiveButton } from "@/components/LiveButton";
 import { Search } from "lucide-react";
 import { StatusPill } from "@/components/StatusPill";
 
@@ -43,10 +44,16 @@ export default function RootLayout({
 
             {/* Center Feed */}
             <main className="border-r border-[var(--border)] bg-[var(--bg-base)] overflow-y-auto">
-              {/* Buscador Prominente - Su propia línea */}
-              <div className="sticky top-0 z-50 bg-[var(--bg-base)]/95 backdrop-blur border-b border-[var(--border)] p-6">
-                <div className="max-w-2xl mx-auto">
-                  <SearchBox />
+              {/* Buscador y controles */}
+              <div className="sticky top-0 z-50 bg-[var(--bg-base)]/95 backdrop-blur border-b border-[var(--border)]">
+                <div className="max-w-2xl mx-auto p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="flex-1">
+                      <SearchBox />
+                    </div>
+                    <LiveButton />
+                  </div>
+                  <FormatTabs />
                 </div>
               </div>
               

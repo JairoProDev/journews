@@ -7,8 +7,12 @@ import { StatusPill } from "./StatusPill";
 import { formatRelativeTime } from "@/utils/time";
 import { MediaSkeleton } from "./Skeleton";
 import { ContextHub } from "./ContextHub";
+import { ReactionButton } from "./ReactionButton";
+import { MetricsDisplay } from "./MetricsDisplay";
+import { ImageCarousel } from "./ImageCarousel";
+import { TopicDisc } from "./TopicDisc";
 import { useState, useRef } from "react";
-import { Layers } from "lucide-react";
+import { Layers, MessageCircle, Share2, Bookmark, MoreHorizontal } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useMediaPreload, useMediaManager } from "@/hooks/useMediaPreload";
 
@@ -21,6 +25,8 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
   const creator = db.profiles.find((p) => p.id === piece.creatorId);
   const [mediaLoaded, setMediaLoaded] = useState(false);
   const [showContextHub, setShowContextHub] = useState(false);
+  const [showComments, setShowComments] = useState(false);
+  const [currentReaction, setCurrentReaction] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   
@@ -34,6 +40,15 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
   useMediaPreload(piece.contentUrl, hasIntersected, piece.type === "video" ? "video" : "audio");
   useMediaManager(videoRef);
   useMediaManager(audioRef);
+
+  // Mock metrics
+  const metrics = {
+    views: 12450,
+    shares: 234,
+    comments: 89,
+    saves: 156,
+    reactions: 567
+  };
   
   const typeLabels = {
     video: "TV",
@@ -102,26 +117,9 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
 
     if (piece.type === "image" && piece.images) {
       return (
-        <div className="grid gap-2">
-          {piece.images.map((src, i) => (
-            <div key={i} className="relative">
-              {!hasIntersected && <MediaSkeleton />}
-              {hasIntersected && (
-                <>
-                  {!mediaLoaded && <MediaSkeleton />}
-                  <img 
-                    src={src} 
-                    alt={piece.title} 
-                    className={`w-full max-h-[400px] object-cover rounded-lg ${mediaLoaded ? 'block' : 'hidden'}`}
-                    onLoad={() => setMediaLoaded(true)}
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </>
-              )}
-            </div>
-          ))}
-        </div>
+        {piece.images && piece.images.length > 0 && (
+          <ImageCarousel images={piece.images} title={piece.title} />
+        )}
       );
     }
 
@@ -131,16 +129,16 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
   return (
     <article 
       ref={targetRef}
-      className="border border-[var(--border)] bg-[var(--bg-elev)] rounded-xl overflow-hidden hover:shadow-md transition-all cursor-pointer group"
+      className="border border-[var(--border)] bg-[var(--bg-elev)] rounded-xl overflow-hidden hover:shadow-md transition-all group"
     >
-      {/* Header */}
+      {/* Header con información del creador */}
       <header className="p-4 pb-3">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[var(--primary-500)] to-[var(--primary-600)] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[var(--primary-500)] to-[var(--primary-600)] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
               {(creator?.handle || "C")[0].toUpperCase()}
             </div>
-            <div>
+            <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[15px] font-bold text-[var(--fg)] truncate">{creator?.handle || "creator"}</span>
                 <CreatorBadge verified={creator?.role === "verified"} />
@@ -153,6 +151,9 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
               </div>
             </div>
           </div>
+          <button className="p-2 rounded-full hover:bg-[var(--bg-base)] transition-colors">
+            <MoreHorizontal size={16} className="text-[var(--fg-muted)]" />
+          </button>
         </div>
 
         <h3 className="text-[16px] leading-[22px] font-bold text-[var(--fg)] mb-3 line-clamp-2">{piece.title}</h3>
@@ -169,7 +170,7 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
         )}
       </div>
 
-      {/* Footer */}
+      {/* Footer con acciones tipo TikTok */}
       <footer className="px-4 pb-4">
         {/* Tags */}
         <div className="flex items-center gap-2 mb-3 flex-wrap">
@@ -181,32 +182,42 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
           ))}
         </div>
 
-        {/* Actions */}
+        {/* Actions Bar */}
         <div className="flex items-center justify-between text-[var(--fg-muted)]">
-          <div className="flex items-center gap-6">
-            <ActionButton label="Me gusta" count={24}>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-              </svg>
-            </ActionButton>
-            <ActionButton label="Comentarios" count={8}>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-            </ActionButton>
-            <ActionButton label="Compartir" count={12}>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
-              </svg>
-            </ActionButton>
+          <div className="flex items-center gap-4">
+            <ReactionButton 
+              initialReaction={currentReaction}
+              initialCount={metrics.reactions}
+              onReactionChange={setCurrentReaction}
+            />
+            <button 
+              onClick={() => setShowComments(!showComments)}
+              className="flex items-center gap-2 px-3 py-2 rounded-full hover:bg-[var(--bg-base)] transition-all"
+            >
+              <MessageCircle size={16} />
+              <span className="text-[13px] font-medium">{metrics.comments}</span>
+            </button>
+            <button className="flex items-center gap-2 px-3 py-2 rounded-full hover:bg-[var(--bg-base)] transition-all">
+              <Share2 size={16} />
+              <span className="text-[13px] font-medium">{metrics.shares}</span>
+            </button>
           </div>
 
-          <ActionButton label="Guardar">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-            </svg>
-          </ActionButton>
+          <button className="flex items-center gap-2 px-3 py-2 rounded-full hover:bg-[var(--bg-base)] transition-all">
+            <Bookmark size={16} />
+            <span className="text-[13px] font-medium">{metrics.saves}</span>
+          </button>
         </div>
+
+        {/* Topic Disc */}
+        {piece.topicTitle && (
+          <div className="mt-3 pt-3 border-t border-[var(--border)]">
+            <TopicDisc 
+              topicTitle={piece.topicTitle}
+              contentCount={45}
+            />
+          </div>
+        )}
 
         {/* Context Button */}
         <div className="mt-3 pt-3 border-t border-[var(--border)]">
@@ -218,6 +229,18 @@ export function StoryCard({ piece, layout = "standard" }: StoryCardProps) {
             Ver contexto
           </button>
         </div>
+
+        {/* Metrics Display */}
+        <MetricsDisplay {...metrics} />
+
+        {/* Comments Section */}
+        {showComments && (
+          <div className="mt-4 pt-4 border-t border-[var(--border)]">
+            <div className="text-center text-[14px] text-[var(--fg-muted)] py-4">
+              Comentarios próximamente...
+            </div>
+          </div>
+        )}
       </footer>
 
       {/* Context Hub Modal */}
