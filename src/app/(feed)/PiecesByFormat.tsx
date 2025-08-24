@@ -2,6 +2,8 @@
 import useSWR from "swr";
 import { PieceCard } from "@/components/PieceCard";
 import { AdCardSponsored } from "@/components/AdCardSponsored";
+import { useEffect } from "react";
+import { track } from "@/lib/analytics";
 import type { Piece } from "@/lib/db";
 
 type Response = { items: Piece[]; nextCursor: number | null };
@@ -57,6 +59,7 @@ function shouldShowAd(slot: string, index: number) {
   if (willShow && typeof window !== "undefined") {
     state.count += 1;
     window.localStorage.setItem(key, JSON.stringify(state));
+    try { track("ad_impression", { slot, index }); } catch {}
   }
   return willShow;
 }

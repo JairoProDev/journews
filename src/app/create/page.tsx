@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase";
+import { track, initAnalytics } from "@/lib/analytics";
 
 type PieceType = "video" | "audio" | "image" | "note" | "article";
 
@@ -17,6 +18,7 @@ export default function CreatePage() {
   const [doneSlug, setDoneSlug] = useState<string | null>(null);
 
   async function handlePublish() {
+    initAnalytics();
     if (!title.trim()) return alert("Título requerido");
     setLoading(true);
     try {
@@ -87,6 +89,7 @@ export default function CreatePage() {
       const data = await res.json();
       if (!res.ok) throw new Error("Error al crear pieza");
       setDoneSlug(data.slug);
+      try { track("create_piece", { type }); } catch {}
       setTitle("");
       setTopicTitle("");
       setTags("");
