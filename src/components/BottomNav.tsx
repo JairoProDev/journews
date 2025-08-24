@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Home, Tv, Radio, BookOpen, User, Plus } from "lucide-react";
+import { useScrollDirection } from "@/hooks/useScrollDirection";
 
 const items = [
   { href: "/", label: "Inicio", icon: Home },
@@ -15,6 +16,7 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   const [userHandle, setUserHandle] = useState("perfil");
+  const { isVisible } = useScrollDirection();
   
   useEffect(() => {
     const handle = localStorage.getItem("jn_user") || "demo_creator";
@@ -22,7 +24,7 @@ export function BottomNav() {
   }, []);
   
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-base)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-base)]/90 h-20 safe-area-pb flex items-center justify-around">
+    <nav className={`md:hidden fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg-base)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--bg-base)]/90 h-20 safe-area-pb flex items-center justify-around transition-transform duration-300 ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}>
       {items.slice(0, 2).map((it) => {
         const href = it.dynamic ? `/u/${userHandle}` : it.href;
         const active = pathname === href || (it.href === "/" && pathname === "/");
