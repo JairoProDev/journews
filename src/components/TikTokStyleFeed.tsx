@@ -5,6 +5,7 @@ import type { Piece } from "@/lib/types";
 import { db } from "@/lib/db";
 import { Volume2, VolumeX } from "lucide-react";
 import { CardSkeleton } from "./Skeleton";
+import { TikTokActions } from "./TikTokActions";
 
 interface TikTokStyleFeedProps {
   type?: "all" | "video" | "audio" | "note" | "article" | "image" | "mixed_text";
@@ -107,7 +108,7 @@ export function TikTokStyleFeed({ type = "all" }: TikTokStyleFeedProps) {
   return (
     <div 
       ref={containerRef} 
-      className="relative h-[calc(100vh-180px)] md:h-[calc(100vh-180px)] overscroll-contain overflow-hidden rounded-2xl"
+      className="relative h-[calc(100vh-140px)] md:h-[calc(100vh-140px)] overscroll-contain overflow-hidden rounded-2xl"
       role="region"
       aria-label="Feed de noticias"
       aria-live="polite"
@@ -191,15 +192,41 @@ function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boole
               </div>
             </div>
           )}
+          
+          {/* Botones de interacción para videos */}
+          <TikTokActions
+            pieceId={piece.id}
+            initialLikes={Math.floor(Math.random() * 1000)}
+            initialComments={Math.floor(Math.random() * 100)}
+            initialShares={Math.floor(Math.random() * 50)}
+            initialSaves={Math.floor(Math.random() * 200)}
+            isMuted={muted}
+            onToggleMute={() => {}}
+          />
         </div>
       ) : piece.type === "image" && piece.images ? (
-        <img src={piece.images[0]} alt={piece.title} className="h-full w-full object-cover" loading="lazy" />
+        <div className="relative h-full w-full">
+          <img src={piece.images[0]} alt={piece.title} className="h-full w-full object-cover" loading="lazy" />
+          
+          {/* Botones de interacción para imágenes */}
+          <TikTokActions
+            pieceId={piece.id}
+            initialLikes={Math.floor(Math.random() * 1000)}
+            initialComments={Math.floor(Math.random() * 100)}
+            initialShares={Math.floor(Math.random() * 50)}
+            initialSaves={Math.floor(Math.random() * 200)}
+            isMuted={muted}
+            onToggleMute={() => {}}
+          />
+        </div>
       ) : (
-        <div className="h-full w-full bg-[var(--bg-elev)] overflow-y-auto">
-          <div className="max-w-2xl mx-auto p-6">
-            <h1 className="text-[24px] font-bold text-[var(--fg)] mb-3 leading-tight tracking-tight">{piece.title}</h1>
-            {piece.contentText ? (
-              <p className="text-[16px] leading-[26px] text-[var(--fg-2)] whitespace-pre-wrap">{piece.contentText}</p>
+        <div className="h-full w-full bg-[var(--bg-elev)] overflow-y-auto relative">
+          <div className="max-w-3xl mx-auto p-8">
+            <h1 className="text-[28px] font-bold text-[var(--fg)] mb-6 leading-tight tracking-tight text-center">{piece.title}</h1>
+            {piece.content ? (
+              <div className="text-[16px] leading-[28px] text-[var(--fg-2)] whitespace-pre-wrap mb-8 text-justify max-w-2xl mx-auto">
+                {piece.content}
+              </div>
             ) : null}
             {piece.type === "audio" && piece.contentUrl ? (
               <div className="mt-6 bg-[var(--bg-base)] rounded-xl border border-[var(--border)] p-4">
@@ -209,7 +236,34 @@ function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boole
                 </audio>
               </div>
             ) : null}
+            
+            {/* Tags para artículos y audio */}
+            <div className="flex flex-wrap gap-2 mt-8 justify-center">
+              {piece.topicTitle ? (
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--accent-green)]/10 text-[12px] text-[var(--accent-green)] font-semibold border border-[var(--accent-green)]/20">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-green)]"></span>
+                  {piece.topicTitle}
+                </span>
+              ) : null}
+              {piece.tags?.slice(0, 4).map((t, i) => (
+                <span key={i} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--bg-base)] text-[12px] text-[var(--fg-muted)] font-medium border border-[var(--border)]">
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent-green)]"></span>
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
+          
+          {/* Botones de interacción para artículos y audio */}
+          <TikTokActions
+            pieceId={piece.id}
+            initialLikes={Math.floor(Math.random() * 1000)}
+            initialComments={Math.floor(Math.random() * 100)}
+            initialShares={Math.floor(Math.random() * 50)}
+            initialSaves={Math.floor(Math.random() * 200)}
+            isMuted={muted}
+            onToggleMute={() => {}}
+          />
         </div>
       )}
 
@@ -223,7 +277,7 @@ function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boole
             </div>
           </div>
           <div className="mt-auto p-4 md:p-6 bg-gradient-to-t from-black/70 via-black/20 to-transparent">
-            <div className="max-w-2xl flex flex-wrap gap-2">
+            <div className="max-w-2xl flex flex-wrap gap-2 mb-4">
               {piece.topicTitle ? (
                 <a href={`/t/${encodeURIComponent((piece.topicTitle || "tema").toLowerCase())}`} className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 text-[12px] text-[var(--primary-600)] font-semibold shadow-lg">
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary-600)]"></span>
@@ -236,6 +290,10 @@ function FullScreenPiece({ piece, muted, onWheel }: { piece: Piece; muted: boole
                   {t}
                 </a>
               ))}
+            </div>
+            {/* Línea verde separada de los tags */}
+            <div className="max-w-2xl">
+              <div className="h-1 bg-[var(--accent-green)] rounded-full"></div>
             </div>
           </div>
         </div>

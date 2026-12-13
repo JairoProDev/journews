@@ -50,7 +50,7 @@ export const pieces: Piece[] = [
   {
     id: "1",
     title: "Falsa Alarma de Bomba en Aeropuerto Velasco Astete Genera Zozobra",
-    content: "La Policía Nacional descartó la presencia de un artefacto explosivo tras activarse protocolos de seguridad durante el embarque de un vuelo comercial. Agentes de UDEX realizaron inspección minuciosa.",
+    content: "La tensión se apoderó del Aeropuerto Internacional Alejandro Velasco Astete cuando se activó una alerta de bomba durante el proceso de embarque de un vuelo comercial. De inmediato, se pusieron en marcha los protocolos de seguridad, lo que implicó la evacuación completa de los pasajeros y la tripulación de la aeronave. Agentes de la Unidad de Desactivación de Explosivos (UDEX) de la Policía Nacional realizaron una inspección minuciosa tanto en la cabina como en la bodega del avión, así como en el equipaje de los pasajeros. Tras varias horas de incertidumbre y la paralización de parte de las operaciones del aeropuerto, las autoridades confirmaron que se trató de una falsa alarma. El incidente, aunque sin consecuencias mayores, provocó importantes retrasos en varios vuelos y puso a prueba la capacidad de respuesta de la seguridad aeroportuaria.",
     contentUrl: "https://example.com/video-falsa-alarma-aeropuerto.mp4",
     type: "video",
     topicTitle: "Seguridad Ciudadana",
@@ -63,7 +63,7 @@ export const pieces: Piece[] = [
   {
     id: "2",
     title: "Extorsión en Cusco Aumenta Más del 50% en 2025",
-    content: "Las autoridades regionales manifiestan preocupación por el incremento exponencial de casos de extorsión. Modalidades incluyen 'gota a gota', sextorsión y amenazas directas a comerciantes.",
+    content: "Las autoridades regionales han encendido las alarmas ante el crecimiento exponencial de los casos de extorsión en la región, que superan en más de un 50% las cifras registradas en 2024. Las modalidades más comunes son el 'gota a gota', donde prestamistas informales amenazan a sus deudores; la sextorsión, que utiliza material íntimo para chantajear a las víctimas; y las amenazas directas a comerciantes y empresarios. La Policía Nacional atribuye este fenómeno a la mayor presencia de bandas criminales organizadas y al uso de la tecnología para delinquir. Se ha iniciado una campaña para que la ciudadanía no ceda ante las amenazas y denuncie de inmediato, garantizando la confidencialidad y protección necesarias para combatir este flagelo.",
     contentUrl: "https://example.com/audio-extorsion-cusco.mp3",
     type: "audio",
     topicTitle: "Seguridad Ciudadana",
@@ -76,7 +76,7 @@ export const pieces: Piece[] = [
   {
     id: "3",
     title: "Gobierno Regional Anuncia 'Nueva Avenida de la Cultura' con Inversión de $866M",
-    content: "Megaproyecto que transformará la principal vía de la ciudad imperial. Incluye ampliación de carriles, pasos a desnivel, ciclovía y modernización integral. Beneficiará a 880,000 ciudadanos.",
+    content: "El Gobierno Regional de Cusco, en un trabajo articulado con el Ejecutivo, ha confirmado la ejecución del megaproyecto para construir una 'Nueva Avenida de la Cultura'. Esta obra, que demandará una inversión superior a los 866 millones de dólares, busca transformar la principal vía de la ciudad imperial. El proyecto contempla la ampliación de carriles, la construcción de pasos a desnivel, una ciclovía, y la modernización integral de la infraestructura vial para mejorar el flujo vehicular. Se estima que beneficiará directamente a más de 880,000 ciudadanos, reduciendo los tiempos de viaje y mejorando la calidad de vida. Además, se espera que la construcción genere miles de empleos y dinamice la economía local.",
     contentUrl: "",
     type: "article",
     topicTitle: "Infraestructura",
@@ -249,12 +249,12 @@ export const pieces: Piece[] = [
   {
     id: "16",
     title: "Argentina: Los Pumas Derrotan por Primera Vez a los All Blacks en Casa",
-    content: "Hazaña histórica del rugby argentino. Selección nacional venció por primera vez como local al equipo más poderoso del mundo. Victoria quedará en anales del deporte nacional.",
+    content: "El rugby argentino vivió una jornada histórica. La selección nacional, Los Pumas, venció por primera vez en su historia como local al equipo más poderoso del mundo, los All Blacks de Nueva Zelanda. En un estadio vibrante y ante un público eufórico, el equipo argentino demostró garra, disciplina táctica y un juego excepcional para imponerse en un partido que quedará en los anales del deporte nacional. Esta victoria no solo es un hito deportivo, sino también una inyección de moral para un país que atraviesa una compleja situación económica y social.",
     contentUrl: "https://example.com/video-pumas-allblacks.mp4",
     type: "video",
     topicTitle: "Deportes",
     tags: ["Argentina", "Rugby", "Pumas", "All Blacks", "Deportes"],
-    images: ["/images/pumas-victoria.jpg"],
+    images: ["https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop"],
     creatorId: "3",
     createdAt: new Date("2025-01-05T20:15:00Z"),
     status: "published"
@@ -381,12 +381,12 @@ export const pieces: Piece[] = [
   {
     id: "26",
     title: "Trump Anuncia Despliegue de Guardia Nacional en Chicago",
-    content: "Expresidente criticó gestión de seguridad en Chicago calificándola de 'desastre'. Prometió desplegar Guardia Nacional si es reelegido. Genera debate sobre politización de fuerzas armadas.",
+    content: "El expresidente de Estados Unidos, Donald Trump, en un acto de campaña, criticó duramente la gestión de la seguridad en Chicago, calificándola de 'desastre', y anunció que, de ser reelegido, desplegará a la Guardia Nacional en la ciudad para combatir la delincuencia. Esta promesa ha generado un fuerte debate. Mientras sus partidarios aplauden la idea de 'mano dura', sus opositores y autoridades locales la consideran una medida autoritaria y una politización de las fuerzas armadas que podría exacerbar las tensiones sociales.",
     contentUrl: "https://example.com/video-trump-chicago.mp4",
     type: "video",
     topicTitle: "Política Internacional",
     tags: ["Trump", "Chicago", "Guardia Nacional", "Seguridad", "EEUU"],
-    images: ["/images/trump-chicago.jpg"],
+    images: ["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop"],
     creatorId: "4",
     createdAt: new Date("2024-12-26T15:20:00Z"),
     status: "published"
